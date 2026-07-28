@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GG-DRL | Project Page</title>
+    <meta
+      name="description"
+      content="Project page for GG-DRL: geometry-guided deep reinforcement learning for dynamic traffic-aware eco-routing of electric logistics vehicles with time windows."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="#home">GG-DRL</a>
+        <nav aria-label="Page sections">
+          <a href="#home">Home</a>
+          <a href="#motivation">Motivation</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#acknowledgements">Acknowledgements</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <h1 class="paper-title">
+          <span>Geometry-Guided Deep Reinforcement Learning</span>
+          <span>for Dynamic Traffic-Aware Eco-Routing of</span>
+          <span>Electric Logistics Vehicles with Time Windows</span>
+        </h1>
+        <p class="authors">
+          Yushu Qiu, Haoxuan Dong, Bingbing Li, Yongzhi Liu, Dehui Chen, Maomao Hu,
+          Guodong Yin, Weichao Zhuang
+        </p>
+        <p class="affiliations">
+          Southeast University / National University of Singapore
+        </p>
+        <div class="hero-actions" aria-label="Project resources">
+          <span class="resource-button disabled">
+            <span class="button-title">Paper</span>
+            <span class="button-state">arXiv soon</span>
+          </span>
+          <span class="resource-button disabled">
+            <span class="button-title">Code</span>
+            <span class="button-state">Coming soon</span>
+          </span>
+        </div>
+      </section>
+
+      <section id="motivation" class="section">
+        <div class="motivation-layout">
+          <div class="motivation-copy">
+            <p class="kicker">Problem Motivation</p>
+            <span class="accent-line" aria-hidden="true"></span>
+            <p>
+              Electric logistics vehicles operate under time-varying congestion, stochastic
+              traffic events, battery limits, charging constraints, and strict customer time
+              windows. A transition can be feasible at the current step but still consume
+              temporal slack and make later services harder or even infeasible.
+            </p>
+            <p>
+              GG-DRL introduces traffic-adaptive temporal-reachability guidance so that route
+              construction considers downstream accessibility before selecting the next action.
+            </p>
+          </div>
+          <figure class="motivation-card">
+            <img
+              src="assets/ggdrl_intro_v3.webp"
+              alt="Problem formulation and solution method overview for GG-DRL."
+            />
+            <figcaption>
+              Dynamic traffic, time-window feasibility, and geometry-guided DRL are combined to
+              guide electric logistics routing decisions.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="abstract" class="section narrow">
+        <h2>Abstract</h2>
+        <p>
+          Electric logistics vehicle (ELV) routing under dynamic traffic and strict time
+          windows requires coordinated consideration of energy efficiency and downstream service
+          feasibility. This paper proposes a Geometry-Guided Deep Reinforcement Learning
+          (GG-DRL) framework for dynamic traffic-aware eco-routing of ELVs with time windows.
+        </p>
+        <p>
+          GG-DRL differentiates currently feasible transitions according to their downstream
+          temporal-reachability consequences, enabling the policy to identify actions that are
+          feasible at the current step but unfavorable for subsequent routing decisions. It
+          constructs a constraint-induced route space by incorporating time-dependent
+          congestion, edge-specific traffic sensitivity, stochastic traffic disruptions, ELV
+          energy consumption, battery constraints, and customer time windows. Reachability
+          propagation is then used to characterize how each transition affects the temporal
+          accessibility of subsequent customers, while decomposition-based learning extracts an
+          edge-level temporal reachability prior from the structured route space. The learned
+          prior is integrated with hard feasibility masks into sequential decoding, guiding the
+          policy away from locally attractive actions that may cause downstream delay,
+          infeasibility, or additional energy consumption. This mechanism enables traffic
+          responsive action selection using only currently observed traffic information.
+        </p>
+        <p>
+          Simulations on four synthetic scales and eight extended Schneider benchmarks show that
+          GG-DRL achieves the lowest energy consumption with efficient inference and faster
+          convergence, reducing energy consumption by up to 5.41% compared with representative
+          learning-based baselines.
+        </p>
+        <figure class="paper-figure abstract-figure">
+          <img
+            src="assets/ggdrl_problem_mdp_v2.webp"
+            alt="DTAER-TW scenario and MDP formulation."
+          />
+          <figcaption>
+            DTAER-TW scenario and sequential decision-making formulation for electric logistics
+            vehicles under dynamic traffic.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="method" class="section">
+        <h2>Method</h2>
+        <figure class="paper-figure">
+          <img
+            src="assets/ggdrl_framework_v2.webp"
+            alt="GG-DRL framework with encoder, geometry module, and decoder."
+          />
+          <figcaption>
+            GG-DRL architecture: encoder, geometry module, decoder, and reward-guided update.
+          </figcaption>
+        </figure>
+        <div class="method-grid">
+          <article>
+            <h3>DTAER-TW formulation</h3>
+            <p>
+              Jointly models travel time, energy use, battery and charging constraints, traffic
+              disruptions, and customer time windows.
+            </p>
+          </article>
+          <article>
+            <h3>Temporal reachability prior</h3>
+            <p>
+              Multi-step propagation estimates how each feasible transition affects downstream
+              customer accessibility before action selection.
+            </p>
+          </article>
+          <article>
+            <h3>Geometry-guided decoding</h3>
+            <p>
+              Decomposition-based learning aligns continuous priors with route structures and
+              injects them into masked sequential decoding.
+            </p>
+          </article>
+        </div>
+        <figure class="paper-figure compact">
+          <img
+            src="assets/ggdrl_geometry_v2.webp"
+            alt="Geometry module details for temporal reachability prior learning."
+          />
+          <figcaption>
+            Geometry module for edge-prior prediction, route-structure decomposition, and
+            geometric learning loss.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="results" class="section">
+        <h2>Results</h2>
+        <p class="section-lead">
+          Across synthetic DTAER-TW instances, GG-DRL obtains the lowest energy
+          consumption while retaining efficient inference and robust behavior under
+          changing time-window and traffic conditions.
+        </p>
+        <div class="metric-grid" aria-label="Key result metrics">
+          <article>
+            <h3>Best Energy Saving</h3>
+            <strong>5.41%</strong>
+            <p>Maximum reduction over representative learning-based baselines.</p>
+          </article>
+          <article>
+            <h3>100-C8 Energy</h3>
+            <strong>958.85</strong>
+            <p>Lowest observed energy consumption on the largest synthetic scale.</p>
+          </article>
+          <article>
+            <h3>100-C8 Time</h3>
+            <strong>3.81s</strong>
+            <p>Efficient sampling-based inference on the largest synthetic scale.</p>
+          </article>
+          <article>
+            <h3>Traffic Robustness</h3>
+            <strong>+10.26</strong>
+            <p>Energy advantage over AM under high traffic complexity.</p>
+          </article>
+        </div>
+        <div class="figure-grid">
+          <figure class="paper-figure">
+            <img
+              src="assets/ggdrl_comparison_v2.webp"
+              alt="Energy and vehicle comparison across methods."
+            />
+            <figcaption>Energy consumption and fleet utilization across problem scales.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img
+              src="assets/ggdrl_convergence.webp"
+              alt="Training convergence curves of AM, TERRAN, and GG-DRL."
+            />
+            <figcaption>Training convergence of learning-based methods.</figcaption>
+          </figure>
+          <figure class="paper-figure robustness-figure">
+            <img
+              src="assets/ggdrl_time_window_sensitivity.webp"
+              alt="Time-window sensitivity results."
+            />
+            <figcaption>Robustness under different time-window tightness factors.</figcaption>
+          </figure>
+          <figure class="paper-figure robustness-figure">
+            <img
+              src="assets/ggdrl_traffic_complexity.webp"
+              alt="Traffic complexity robustness results."
+            />
+            <figcaption>Robustness under low, medium, and high traffic complexity.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Comparison on Synthetic DTAER-TW Instances</h3>
+        <div class="table-wrap">
+          <table class="dense">
+            <thead>
+              <tr>
+                <th rowspan="2">Method</th>
+                <th colspan="3">10-C4</th>
+                <th colspan="3">20-C4</th>
+                <th colspan="3">50-C8</th>
+                <th colspan="3">100-C8</th>
+              </tr>
+              <tr>
+                <th>Energy</th><th>Gap</th><th>Time</th>
+                <th>Energy</th><th>Gap</th><th>Time</th>
+                <th>Energy</th><th>Gap</th><th>Time</th>
+                <th>Energy</th><th>Gap</th><th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>ALNS</td><td>190.63</td><td>2.87</td><td>6.63</td><td>275.60</td><td>4.06</td><td>43.65</td><td>567.09</td><td>4.18</td><td>552.46</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>ACO</td><td>189.67</td><td>2.35</td><td>9.39</td><td>275.24</td><td>3.92</td><td>54.58</td><td>566.03</td><td>3.98</td><td>389.68</td><td>1052.87</td><td>9.80</td><td>959.41</td></tr>
+              <tr><td>AM (Greedy)</td><td>191.17</td><td>3.16</td><td>0.21</td><td>278.14</td><td>5.01</td><td>0.29</td><td>573.79</td><td>5.41</td><td>0.71</td><td>1010.17</td><td>5.35</td><td>1.06</td></tr>
+              <tr><td>AM (Sampling)</td><td>189.27</td><td>2.13</td><td>0.25</td><td>268.32</td><td>1.31</td><td>0.51</td><td>551.63</td><td>1.34</td><td>1.08</td><td>972.37</td><td>1.41</td><td>3.49</td></tr>
+              <tr><td>TERRAN (Greedy)</td><td>190.03</td><td>2.54</td><td>0.28</td><td>273.11</td><td>3.11</td><td>0.38</td><td>561.82</td><td>3.21</td><td>0.82</td><td>989.73</td><td>3.22</td><td>1.18</td></tr>
+              <tr><td>TERRAN (Sampling)</td><td>187.81</td><td>1.34</td><td>0.33</td><td>267.13</td><td>0.86</td><td>0.66</td><td>549.24</td><td>0.90</td><td>1.58</td><td>967.85</td><td>0.94</td><td>3.82</td></tr>
+              <tr class="best"><td>GG-DRL (Greedy)</td><td>188.05</td><td>1.47</td><td>0.25</td><td>272.63</td><td>2.93</td><td>0.36</td><td>560.61</td><td>2.99</td><td>0.77</td><td>988.40</td><td>3.08</td><td>1.18</td></tr>
+              <tr class="best"><td>GG-DRL (Sampling)</td><td>185.32</td><td>0.00</td><td>0.29</td><td>264.86</td><td>0.00</td><td>0.63</td><td>544.35</td><td>0.00</td><td>1.56</td><td>958.85</td><td>0.00</td><td>3.81</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Energy is reported in kWh, gap in percent, and time in seconds.</p>
+
+        <h3>Ablation Study</h3>
+        <div class="table-wrap">
+          <table class="dense">
+            <thead>
+              <tr>
+                <th>Prior matrix</th>
+                <th>Multi-step propagation</th>
+                <th>Reward feedback</th>
+                <th>10-C4</th>
+                <th>20-C4</th>
+                <th>50-C8</th>
+                <th>100-C8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>-</td><td>No</td><td>No</td><td>188.45 / 1.69</td><td>269.42 / 1.72</td><td>554.15 / 1.80</td><td>977.74 / 1.97</td></tr>
+              <tr><td>Rule-based</td><td>No</td><td>No</td><td>187.14 / 0.98</td><td>267.56 / 1.02</td><td>550.45 / 1.12</td><td>970.36 / 1.20</td></tr>
+              <tr><td>Learned geometric</td><td>No</td><td>No</td><td>185.97 / 0.35</td><td>265.81 / 0.36</td><td>546.53 / 0.40</td><td>962.69 / 0.40</td></tr>
+              <tr><td>Learned geometric</td><td>Yes</td><td>No</td><td>185.56 / 0.13</td><td>265.23 / 0.14</td><td>545.33 / 0.18</td><td>960.38 / 0.16</td></tr>
+              <tr class="best"><td>Learned geometric</td><td>Yes</td><td>Yes</td><td>185.32 / 0.00</td><td>264.86 / 0.00</td><td>544.35 / 0.00</td><td>958.85 / 0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Each ablation cell reports energy in kWh / gap in percent. Hard feasibility masks are retained in all variants.</p>
+
+      </section>
+
+      <section id="acknowledgements" class="section narrow">
+        <h2>Acknowledgements</h2>
+        <p>
+          This work was supported by the National Natural Science Foundation of China (NSFC)
+          under Grants 52441204 and 52394262, the Excellent Youth Fund Project of the Jiangsu
+          Basic Research Program under Grant BK20250172, and the Major Science and Technology
+          Special Project of Jiangsu Province under Grant BG2025018.
+        </p>
+      </section>
+
+      <section id="citation" class="section narrow">
+        <h2>Citation</h2>
+        <pre><code>@article{qiu2026ggdrl,
+  title = {Geometry-Guided Deep Reinforcement Learning for Dynamic Traffic-Aware Eco-Routing of Electric Logistics Vehicles with Time Windows},
+  author = {Qiu, Yushu and Dong, Haoxuan and Li, Bingbing and Liu, Yongzhi and Chen, Dehui and Hu, Maomao and Yin, Guodong and Zhuang, Weichao},
+  year = {2026},
+  note = {Preprint}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>GG-DRL - Project page draft - Paper and code links can be updated after release.</p>
+    </footer>
+  </body>
+</html>
